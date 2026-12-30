@@ -228,7 +228,12 @@ export default function CatalogoQRPage() {
       `Fecha: ${date}`,
       theme.quoteFooter || 'Gracias por tu preferencia.',
     ].join('\n');
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    // Enlace nativo en vez de window.open: en algún navegador llega sobrescrito (extensión o script externo).
+    const link = document.createElement('a');
+    link.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link); link.click(); link.remove();
   };
 
   const downloadQr = (product, code = product.codigo_qr) => {
